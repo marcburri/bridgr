@@ -8,3 +8,36 @@ authors:
   Marc Burri:
     href: https://marcburri.github.io
 
+reference:
+  - title: Model estimation
+    desc: Estimate mixed-frequency models and inspect their summaries.
+    contents:
+      - mf_model
+      - summary.mf_model
+      - print.summary.mf_model
+      - aggregation_parameters
+      - weights.mf_model
+  - title: Forecasting
+    desc: Generate and convert forecasts from fitted models.
+    contents:
+      - forecast.mf_model
+      - as.forecast
+  - title: Model information
+    desc: Access model indicators, fitted values, and other model properties.
+    contents:
+      - mf_model-accessors
+      - indicators
+  - title: Visualization
+    desc: Plot models and forecasts with bridgr's theme and color scales.
+    contents:
+      - plot.mf_model
+      - plot.mf_model_forecast
+      - theme_bridgr
+  - title: Example data
+    contents:
+      - gdp
+  - title: Re-exported functions
+    desc: Functions re-exported from other packages.
+    contents:
+      - reexports
+
