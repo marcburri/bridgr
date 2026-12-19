@@ -972,7 +972,7 @@ validate_parametric_solver_start <- function(
       )
     }
 
-    if (any(!is.finite(solver_options$start_values))) {
+    if (!all(is.finite(solver_options$start_values))) {
       rlang::abort(
         "`solver_options$start_values` must contain only finite numbers.",
         call = call
@@ -1058,7 +1058,7 @@ validate_parametric_solver_start <- function(
       aggregator <- parametric_specs[[indicator_id]]$aggregator
 
       if (!is.numeric(start_values) ||
-        any(!is.finite(start_values)) ||
+        !all(is.finite(start_values)) ||
         length(start_values) != required_length) {
         rlang::abort(
           paste0(

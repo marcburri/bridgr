@@ -921,14 +921,11 @@ compute_parametric_objective_gradient <- function(
 
 #' Fit a bridge estimation set by OLS and report the RSS, or `NULL` on failure
 #'
-#' Shared by `evaluate_parametric_objective()` below (which additionally
-#' needs the fitted coefficients and residuals for its analytic gradient)
-#' and `compute_mf_loss()` further down (which only needs the RSS, and is
-#' also exercised directly from `tests/testthat/test-mf_model.R` as
-#' `bridgr:::compute_mf_loss()`). Returns `NULL` whenever `estimation_set` is
-#' empty, has no regressor columns, `stats::lm.fit()` errors, or the
-#' resulting RSS is non-finite — callers turn that into their own failure
-#' value (`Inf`, in both current callers).
+#' Used by `evaluate_parametric_objective()` below, which additionally needs
+#' the fitted coefficients and residuals for its analytic gradient. Returns
+#' `NULL` whenever `estimation_set` is empty, has no regressor columns,
+#' `stats::lm.fit()` errors, or the resulting RSS is non-finite; the caller
+#' turns that into its own failure value (`Inf`).
 #'
 #' @keywords internal
 #' @noRd
@@ -1767,26 +1764,6 @@ rebuild_parametric_estimation_set <- function(
 
 #' Residual sum of squares for a bridge estimation set
 #'
-#' Not called from elsewhere in the package's model-fitting code (the actual
-#' fit path uses `stats::lm()` via `fit_target_model()` in
-#' `utils-forecast.R`). Thin `Inf`-on-failure wrapper around
-#' `fit_estimation_set_rss()` above, kept as a small, directly testable
-#' `bridgr:::compute_mf_loss()` unit exercised from
-#' `tests/testthat/test-mf_model.R` to check joint-vs-separate parametric
-#' aggregation losses.
-#'
-#' @keywords internal
-#' @noRd
-compute_mf_loss <- function(estimation_set, target_name) {
-  fit_result <- fit_estimation_set_rss(estimation_set, target_name)
-  if (is.null(fit_result)) {
-    return(Inf)
-  }
-
-  fit_result$rss
-}
-
-
 #' Draw one moving-block-bootstrap resample of target and indicator inputs
 #'
 #' Only called from `bootstrap_mf_system()` in `utils-bootstrap.R`, once per

@@ -75,7 +75,7 @@ test_that("as.forecast returns a working forecast object for regular targets", {
   expect_s3_class(converted$fitted, "ts")
   expect_s3_class(converted$residuals, "ts")
   expect_equal(stats::frequency(converted$mean), 4)
-  expect_equal(length(converted$mean), 2)
+  expect_length(converted$mean, 2)
 
   # The methods that failed under the previous, unhonoured inheritance.
   grDevices::pdf(NULL)

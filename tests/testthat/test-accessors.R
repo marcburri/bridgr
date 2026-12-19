@@ -118,7 +118,7 @@ test_that("fitted.mf_model returns the in-sample fitted path", {
   )
 
   expect_equal(stats::fitted(model), stats::fitted(model$model))
-  expect_equal(length(stats::fitted(model)), nrow(model$estimation_set))
+  expect_length(stats::fitted(model), nrow(model$estimation_set))
 })
 
 test_that(

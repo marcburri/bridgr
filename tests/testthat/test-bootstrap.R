@@ -124,7 +124,7 @@ test_that("bridge keeps full bootstrap opt-in for direct forecasts", {
   expect_true(fc$uncertainty$enabled)
   expect_equal(fc$uncertainty$prediction_method, "block_bootstrap")
   expect_equal(fc$uncertainty$simulation_paths, model$bootstrap$valid_N)
-  expect_equal(length(fc$se), nrow(fc$forecast_set))
+  expect_length(fc$se, nrow(fc$forecast_set))
   expect_false(any(grepl(
     "Indicator handling: direct alignment",
     capture.output(print(fc)),

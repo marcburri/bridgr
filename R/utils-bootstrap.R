@@ -325,7 +325,7 @@ bootstrap_mf_system <- function(
     ))
     if (
       inherits(draw_forecast, "try-error") ||
-        any(!is.finite(draw_forecast))
+        !all(is.finite(draw_forecast))
     ) {
       next
     }

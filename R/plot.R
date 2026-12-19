@@ -29,7 +29,7 @@ theme_bridgr <- function(
   legacy_args <- list(...)
   if (length(legacy_args) > 0) {
     legacy_names <- names(legacy_args)
-    if (is.null(legacy_names) || any(!nzchar(legacy_names))) {
+    if (is.null(legacy_names) || !all(nzchar(legacy_names))) {
       rlang::abort("Arguments passed to `...` must be named.")
     }
 

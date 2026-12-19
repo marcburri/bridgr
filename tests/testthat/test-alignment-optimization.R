@@ -282,7 +282,7 @@ test_that("optimizer warning keeps the best non-converged start", {
   expect_equal(result$optimization$n_starts, 2L)
   expect_equal(result$optimization$convergence, 1L)
   expect_equal(result$optimization$message, "stalled")
-  expect_equal(length(result$weights$x), 3)
+  expect_length(result$weights$x, 3)
 })
 
 test_that(

@@ -379,7 +379,7 @@ test_that("forecast.mf_model uses stored regressors and accepts xreg", {
   expect_s3_class(default_forecast, "mf_model_forecast")
   expect_false(inherits(default_forecast, "forecast"))
   expect_equal(nrow(default_forecast$forecast_set), 2)
-  expect_equal(length(default_forecast$se), 2)
+  expect_length(default_forecast$se, 2)
   expect_false(default_forecast$bootstrap$enabled)
   expect_equal(
     default_forecast$uncertainty$prediction_method,
@@ -987,14 +987,14 @@ test_that("joint expalmon optimization improves the fit", {
     estimation_times = estimation_times
   )
 
-  joint_loss <- bridgr:::compute_mf_loss(
+  joint_loss <- bridgr:::fit_estimation_set_rss(
     estimation_set = model$estimation_set,
     target_name = model$target_name
-  )
-  separate_loss <- bridgr:::compute_mf_loss(
+  )$rss
+  separate_loss <- bridgr:::fit_estimation_set_rss(
     estimation_set = separate_set,
     target_name = "target"
-  )
+  )$rss
 
   expect_lt(joint_loss, separate_loss)
   expect_equal(model$parametric_optimization$convergence, 0)
